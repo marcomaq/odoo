@@ -85,6 +85,7 @@ patch(PosStore.prototype, {
                         (reward.reward_type !== "product" ||
                             (reward.reward_type == "product" && !reward.multi_product))
                     ) {
+<<<<<<< 4ef8d1f6993b3857536c0cc7d69f61519a05b1ff:addons/pos_loyalty/static/src/app/services/pos_store.js
                         if (
                             (reward.reward_type == "product" &&
                                 reward.program_id.applies_on !== "both") ||
@@ -96,6 +97,19 @@ patch(PosStore.prototype, {
                                 qty: reward.reward_product_qty || 1,
                             });
                         }
+||||||| 30189db8a47e69038242a68706cfdfe6c152e779:addons/pos_loyalty/static/src/overrides/models/pos_store.js
+                        if (
+                            (reward.reward_type == "product" &&
+                                reward.program_id.applies_on !== "both") ||
+                            (reward.program_id.applies_on == "both" && reward.reward_product_qty)
+                        ) {
+                            this.addLineToCurrentOrder({
+                                product_id: reward.reward_product_id,
+                                qty: reward.reward_product_qty || 1,
+                            });
+                        }
+=======
+>>>>>>> 2046f28affa1635131464d6d45143b0088120ab5:addons/pos_loyalty/static/src/overrides/models/pos_store.js
                         order._applyReward(reward, coupon_id);
                         changed = true;
                     }

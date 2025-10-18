@@ -38,7 +38,16 @@ registry.category("web_tour.tours").add("PosLoyaltyFreeProductTour", {
             ProductScreen.clickDisplayedProduct("Desk Organizer", true, "1"),
             ProductScreen.clickDisplayedProduct("Desk Organizer", true, "2"),
             ProductScreen.clickDisplayedProduct("Desk Organizer"),
+<<<<<<< 4ef8d1f6993b3857536c0cc7d69f61519a05b1ff
             PosLoyalty.hasRewardLine("Free Product - Desk Organizer", "-5.10", "1"),
+||||||| 30189db8a47e69038242a68706cfdfe6c152e779
+            PosLoyalty.hasRewardLine("Free Product - Desk Organizer", "-5.10", "1.00"),
+=======
+            PosLoyalty.hasRewardLine("Free Product - Desk Organizer", "-5.10", "1.00"),
+            ProductScreen.clickNumpad("9"),
+            ProductScreen.selectedOrderlineHas("Desk Organizer", "9.00"),
+            PosLoyalty.hasRewardLine("Free Product - Desk Organizer", "-15.30", "3.00"),
+>>>>>>> 2046f28affa1635131464d6d45143b0088120ab5
             ProductScreen.clickNumpad("⌫"),
             ProductScreen.selectedOrderlineHas("Desk Organizer", "0"),
             ProductScreen.clickDisplayedProduct("Desk Organizer", true, "1"),
@@ -83,10 +92,17 @@ registry.category("web_tour.tours").add("PosLoyaltyFreeProductTour", {
             ProductScreen.clickDisplayedProduct("Magnetic Board"),
             ProductScreen.selectedOrderlineHas("Magnetic Board", "2"),
             ProductScreen.clickDisplayedProduct("Magnetic Board"),
+<<<<<<< 4ef8d1f6993b3857536c0cc7d69f61519a05b1ff
             PosLoyalty.hasRewardLine("Free Product - Whiteboard Pen", "-3.20", "1"),
+||||||| 30189db8a47e69038242a68706cfdfe6c152e779
+            PosLoyalty.hasRewardLine("Free Product - Whiteboard Pen", "-3.20", "1.00"),
+=======
+            ProductScreen.selectedOrderlineHas("Magnetic Board", "3.00"),
+            PosLoyalty.hasRewardLine("Free Product - Whiteboard Pen", "-3.20", "1.00"),
+>>>>>>> 2046f28affa1635131464d6d45143b0088120ab5
             PosLoyalty.isRewardButtonHighlighted(false),
 
-            PosLoyalty.orderTotalIs("9.14"),
+            PosLoyalty.orderTotalIs("5.94"),
             PosLoyalty.finalizeOrder("Cash", "10"),
 
             // Promotion: 2 items of shelves, get desk_pad/monitor_stand free
@@ -150,6 +166,7 @@ registry.category("web_tour.tours").add("test_loyalty_free_product_rewards_2", {
             Chrome.startPoS(),
             Dialog.confirm("Open Register"),
 
+            ProductScreen.clickDisplayedProduct("Desk Organizer"),
             ProductScreen.clickDisplayedProduct("Desk Organizer"),
             ProductScreen.clickDisplayedProduct("Desk Organizer"),
             PosLoyalty.hasRewardLine("Free Product - Desk Organizer", "-5.10", "1.00"),
