@@ -85,7 +85,9 @@ class AccountTax(models.Model):
         # EXTENDS l10n_it_edi
         match kind:
             case 'withholding':
-                return self.filtered(lambda tax: tax.l10n_it_withholding_type)
+                # Enasarco has both withholding and pension fund types,
+                # but it must be considered a pension fund for the checks.
+                return self.filtered(lambda tax: tax.l10n_it_withholding_type and tax.l10n_it_pension_fund_type != 'TC07')
             case 'pension_fund':
                 return self.filtered(lambda tax: tax.l10n_it_pension_fund_type)
             case 'vat':
