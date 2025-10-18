@@ -1149,9 +1149,11 @@ export function makeActionManager(env, router = _router) {
     function _openURL(url) {
         const w = browser.open(url, "_blank");
         if (!w || w.closed || typeof w.closed === "undefined") {
-            const msg = _t(
-                "A popup window has been blocked. You may need to change your " +
-                    "browser settings to allow popup windows for this page."
+            const fullUrl = new URL(url, window.location.origin).href;
+            const msg = markup(
+                _t(
+                    `A popup window has been blocked. You may need to change your  browser settings to allow popup windows for this page.\nYou can also copy this <a href="${fullUrl}" target="_blank" rel="noopener noreferrer">link</a> and paste it in a new tab. </br><button class="btn btn-sm btn-primary rounded-lg " onclick="navigator.clipboard.writeText('${fullUrl}');">Copy</button> `
+                )
             );
             env.services.notification.add(msg, {
                 sticky: true,
