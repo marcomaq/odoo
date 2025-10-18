@@ -28,6 +28,23 @@ export class PaymentPage extends Component {
         });
     }
 
+<<<<<<< 3696a7c20f47133dce62fea7f9a4cddf85e928da
+||||||| 7843db3c4576c80e48fc42bea86134212add3589
+    get showFooterBtn() {
+        return this.selfOrder.paymentError || this.state.selection;
+    }
+
+=======
+    get showFooterBtn() {
+        return this.selfOrder.paymentError || this.state.selection;
+    }
+
+    back() {
+        this.selfOrder.currentOrder.uiState.lineChanges = {};
+        this.router.back();
+    }
+
+>>>>>>> 0e44577ea64480a43c1dbede5afe80277394f52c
     selectMethod(methodId) {
         this.state.selection = false;
         this.state.paymentMethodId = methodId;
