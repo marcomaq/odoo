@@ -12,7 +12,13 @@ import {
     queryFirst,
     runAllTimers,
 } from "@odoo/hoot-dom";
+<<<<<<< 4ef8d1f6993b3857536c0cc7d69f61519a05b1ff
 import { Deferred, animationFrame, mockTimeZone } from "@odoo/hoot-mock";
+||||||| 1cac54db8634267a780b4011291f1e8a80ac5f5b
+import { Deferred, animationFrame, mockDate, mockTimeZone } from "@odoo/hoot-mock";
+=======
+import { Deferred, animationFrame, mockDate, mockTimeZone, mockTouch } from "@odoo/hoot-mock";
+>>>>>>> 51a54001896f547cded6d1df4f9f018c55824e12
 import { Component, onWillUpdateProps, xml } from "@odoo/owl";
 import {
     SELECTORS,
@@ -236,6 +242,18 @@ test("search input is focused when being toggled", async () => {
     await contains(`button .fa-search`).click();
     expect(".o_searchview input").toHaveCount(1);
     expect(queryFirst`.o_searchview input`).toBeFocused();
+});
+
+test.tags("desktop");
+test("search input is not focused on larger touch devices", async () => {
+    mockTouch(true);
+    await mountWithSearch(SearchBar, {
+        resModel: "partner",
+        searchMenuTypes: [],
+        searchViewId: false,
+    });
+    expect(".o_searchview input").toHaveCount(1);
+    expect(".o_searchview input").not.toBeFocused();
 });
 
 test("search date and datetime fields. Support of timezones", async () => {
