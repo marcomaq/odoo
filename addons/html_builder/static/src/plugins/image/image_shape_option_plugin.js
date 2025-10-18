@@ -61,6 +61,11 @@ export class ImageShapeOptionPlugin extends Plugin {
     setup() {
         this.shapeSvgTextCache = {};
         this.imageShapes = this.makeImageShapes();
+        // Compatibility with old shapes.
+        for (const shapeId of Object.keys(this.imageShapes)) {
+            const oldShapeId = shapeId.replace("html_builder", "web_editor");
+            this.imageShapes[oldShapeId] = this.imageShapes[shapeId];
+        }
     }
     async canHaveHoverEffect(imgEl) {
         const dataset = Object.assign({}, imgEl.dataset, await loadImageInfo(imgEl));
@@ -95,6 +100,7 @@ export class ImageShapeOptionPlugin extends Plugin {
             return shapeSvgText;
         }
         const shapeURL = getShapeURL(shapeName);
+        shapeURL.replace("html_builder", "web_editor");
         shapeSvgText = await (await fetch(shapeURL)).text();
         this.shapeSvgTextCache[shapeName] = shapeSvgText;
         return shapeSvgText;
