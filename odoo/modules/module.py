@@ -381,8 +381,13 @@ def get_module_icon(module: str) -> str:
     manifest = Manifest.for_addon(module, display_warning=False)
     if manifest and 'icon' in manifest.__dict__:
         return manifest.icon
-    try:
+    fpath = ''
+    if manifest:
+        fpath = manifest.raw_value('icon') or ''
+        fpath = fpath.lstrip('/')
+    if not fpath:
         fpath = f"{module}/static/description/icon.png"
+    try:
         tools.file_path(fpath)
         return "/" + fpath
     except FileNotFoundError:
