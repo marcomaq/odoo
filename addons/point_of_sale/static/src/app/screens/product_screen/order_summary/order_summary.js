@@ -44,6 +44,19 @@ export class OrderSummary extends Component {
     }
 
     clickLine(ev, orderline) {
+<<<<<<< 4ef8d1f6993b3857536c0cc7d69f61519a05b1ff
+||||||| 2e152bbdd57d6be49f9fbcbe4c964dfbdca5c764
+        if (ev.detail === 2) {
+            clearTimeout(this.singleClick);
+            return;
+        }
+=======
+        ev.stopPropagation();
+        if (ev.detail === 2) {
+            clearTimeout(this.singleClick);
+            return;
+        }
+>>>>>>> fad172fded1fd5624f5ca7bfed494cdcc9f9e5d1
         this.numberBuffer.reset();
 
         if (!orderline.isSelected()) {

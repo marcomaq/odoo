@@ -1,9 +1,27 @@
 import * as PosLoyalty from "@pos_loyalty/../tests/tours/utils/pos_loyalty_util";
+<<<<<<< 4ef8d1f6993b3857536c0cc7d69f61519a05b1ff
 import * as ProductScreen from "@point_of_sale/../tests/pos/tours/utils/product_screen_util";
 import * as TicketScreen from "@point_of_sale/../tests/pos/tours/utils/ticket_screen_util";
 import * as Dialog from "@point_of_sale/../tests/generic_helpers/dialog_util";
 import * as Chrome from "@point_of_sale/../tests/pos/tours/utils/chrome_util";
 import * as PartnerList from "@point_of_sale/../tests/pos/tours/utils/partner_list_util";
+||||||| 2e152bbdd57d6be49f9fbcbe4c964dfbdca5c764
+import * as ProductScreen from "@point_of_sale/../tests/tours/utils/product_screen_util";
+import * as TicketScreen from "@point_of_sale/../tests/tours/utils/ticket_screen_util";
+import * as Dialog from "@point_of_sale/../tests/tours/utils/dialog_util";
+import * as Chrome from "@point_of_sale/../tests/tours/utils/chrome_util";
+import * as PartnerList from "@point_of_sale/../tests/tours/utils/partner_list_util";
+=======
+import * as ProductScreen from "@point_of_sale/../tests/tours/utils/product_screen_util";
+import * as TicketScreen from "@point_of_sale/../tests/tours/utils/ticket_screen_util";
+import * as Dialog from "@point_of_sale/../tests/tours/utils/dialog_util";
+import * as Chrome from "@point_of_sale/../tests/tours/utils/chrome_util";
+import * as PartnerList from "@point_of_sale/../tests/tours/utils/partner_list_util";
+import * as Numpad from "@point_of_sale/../tests/tours/utils/numpad_util";
+import * as Order from "@point_of_sale/../tests/tours/utils/generic_components/order_widget_util";
+import { negateStep } from "@point_of_sale/../tests/tours/utils/common";
+import { delay } from "@web/core/utils/concurrency";
+>>>>>>> fad172fded1fd5624f5ca7bfed494cdcc9f9e5d1
 import { registry } from "@web/core/registry";
 
 registry.category("web_tour.tours").add("EWalletProgramTour1", {
@@ -27,6 +45,47 @@ registry.category("web_tour.tours").add("EWalletProgramTour1", {
             ProductScreen.addOrderline("Top-up eWallet", "1", "10"),
             PosLoyalty.orderTotalIs("10.00"),
             PosLoyalty.finalizeOrder("Cash", "10"),
+
+            // Check numpad visibility when clicking on eWallet orderline
+            ProductScreen.addOrderline("Whiteboard Pen"),
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.clickCustomer("AAAAAAA"),
+            PosLoyalty.eWalletButtonState({
+                highlighted: true,
+                text: getEWalletText("Pay"),
+                click: true,
+            }),
+            PosLoyalty.orderTotalIs("0.00"),
+            ...ProductScreen.clickLine("eWallet"),
+            // Added a small wait because the clickLine function uses a 300ms timeout
+            {
+                content: "Wait 300ms after clicking orderline",
+                trigger: "body",
+                async run() {
+                    await delay(300);
+                },
+            },
+            Numpad.isVisible(),
+            ...Order.hasLine({
+                withClass: ".selected",
+                run: "click",
+                productName: "eWallet",
+                quantity: "1.0",
+            }),
+            {
+                content: "Wait 300ms after clicking orderline",
+                trigger: "body",
+                async run() {
+                    await delay(300);
+                },
+            },
+            negateStep(Numpad.isVisible()),
+            {
+                content: "Click Current Balance line in orderline",
+                trigger: ".orderline li:contains(Current Balance:)",
+                run: "click",
+            },
+            Numpad.isVisible(),
         ].flat(),
 });
 
