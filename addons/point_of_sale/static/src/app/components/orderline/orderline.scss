@@ -50,3 +50,8 @@
         border-radius: 3px;
     }
 }
+
+.orderline .info-list .o_tag {
+    border-radius: 3px !important;
+    --background-color: #{$o-gray-200};
+}

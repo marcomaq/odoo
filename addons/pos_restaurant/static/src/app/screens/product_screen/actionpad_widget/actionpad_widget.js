@@ -26,12 +26,11 @@ patch(ActionpadWidget.prototype, {
         );
     },
     get hasChangesToPrint() {
-        let hasChange = this.pos.getOrderChanges();
-        hasChange =
-            hasChange.generalCustomerNote == ""
-                ? true // for the case when removed all general note
-                : hasChange.count || hasChange.generalCustomerNote || hasChange.modeUpdate;
-        return hasChange;
+        return Boolean(this.displayCategoryCount.length);
+    },
+    get orderBtnText() {
+        const hasChange = this.pos.getOrderChanges().nbrOfChanges;
+        return hasChange ? _t("Order") : _t("Send");
     },
     hasQuantity(order) {
         if (!order) {
