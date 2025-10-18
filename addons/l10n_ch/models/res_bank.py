@@ -92,9 +92,6 @@ class ResPartnerBank(models.Model):
         if free_communication:
             comment = (free_communication[:137] + '...') if len(free_communication) > 140 else free_communication
 
-        creditor_addr_1, creditor_addr_2 = self._get_partner_address_lines(self.partner_id)
-        debtor_addr_1, debtor_addr_2 = self._get_partner_address_lines(debtor_partner)
-
         # Compute reference type (empty by default, only mandatory for QR-IBAN,
         # and must then be 27 characters-long, with mod10r check digit as the 27th one)
         reference_type = 'NON'
@@ -117,12 +114,12 @@ class ResPartnerBank(models.Model):
             '0200',                                               # Version
             '1',                                                  # Coding Type
             acc_number,                                           # IBAN / QR-IBAN
-            'K',                                                  # Creditor Address Type
+            'S',                                                  # Creditor Address Type
             (self.acc_holder_name or self.partner_id.name)[:70],  # Creditor Name
-            creditor_addr_1,                                      # Creditor Address Line 1
-            creditor_addr_2,                                      # Creditor Address Line 2
-            '',                                                   # Creditor Postal Code (empty, since we're using combined addres elements)
-            '',                                                   # Creditor Town (empty, since we're using combined addres elements)
+            self.partner_id.street,                               # Creditor Address Line 1
+            self.partner_id.street2 or '',                        # Creditor Address Line 2
+            self.partner_id.zip,                                  # Creditor Postal Code
+            self.partner_id.city,                                 # Creditor Town
             self.partner_id.country_id.code,                      # Creditor Country
             '',                                                   # Ultimate Creditor Address Type
             '',                                                   # Name
@@ -133,12 +130,12 @@ class ResPartnerBank(models.Model):
             '',                                                   # Ultimate Creditor Country
             '{:.2f}'.format(amount),                              # Amount
             currency.name,                                        # Currency
-            'K',                                                  # Ultimate Debtor Address Type
+            'S',                                                  # Ultimate Debtor Address Type
             debtor_partner.commercial_partner_id.name[:70],       # Ultimate Debtor Name
-            debtor_addr_1,                                        # Ultimate Debtor Address Line 1
-            debtor_addr_2,                                        # Ultimate Debtor Address Line 2
-            '',                                                   # Ultimate Debtor Postal Code (not to be provided for address type K)
-            '',                                                   # Ultimate Debtor Postal City (not to be provided for address type K)
+            debtor_partner.street,                                # Ultimate Debtor Address Line 1
+            debtor_partner.street2 or '',                         # Ultimate Debtor Address Line 2
+            debtor_partner.zip,                                   # Ultimate Debtor Postal Code
+            debtor_partner.city,                                  # Ultimate Debtor Postal City
             debtor_partner.country_id.code,                       # Ultimate Debtor Postal Country
             reference_type,                                       # Reference Type
             reference,                                            # Reference
@@ -164,16 +161,6 @@ class ResPartnerBank(models.Model):
                 'barLevel': 'M',
             }
         return super()._get_qr_code_generation_params(qr_method, amount, currency, debtor_partner, free_communication, structured_communication)
-
-    def _get_partner_address_lines(self, partner):
-        """ Returns a tuple of two elements containing the address lines to use
-        for this partner. Line 1 contains the street and number, line 2 contains
-        zip and city. Those two lines are limited to 70 characters
-        """
-        streets = [partner.street, partner.street2]
-        line_1 = ' '.join(filter(None, streets))
-        line_2 = partner.zip + ' ' + partner.city
-        return line_1[:70], line_2[:70]
 
     @api.model
     def _is_qr_reference(self, reference):
