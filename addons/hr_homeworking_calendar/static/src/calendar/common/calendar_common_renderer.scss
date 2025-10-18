@@ -68,3 +68,12 @@
         }
     }
 }
+
+.o_calendar_renderer {
+  --overlap-gap:  0.625rem;
+}
+
+.o_calendar_renderer .fc-timegrid-event {
+  margin-inline: var(--overlap-gap);
+  width: calc(100% - (2 * var(--overlap-gap))) !important;
+}
