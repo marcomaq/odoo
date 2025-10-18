@@ -1412,7 +1412,7 @@ class BaseModel(metaclass=MetaModel):
         fields_to_fetch = self._determine_fields_to_fetch(field_names)
 
         fetched = self._fetch_query(query, fields_to_fetch)
-        if not self.env.su and type(self)._check_access is BaseModel._check_access:
+        if not self.env.su:
             self.env._add_to_access_cache(fetched)
         return fetched
 
@@ -3154,7 +3154,7 @@ class BaseModel(metaclass=MetaModel):
         # fetch the fields
         fetched = self._fetch_query(query, fields_to_fetch)
         env = self.env
-        if not env.su and type(self)._check_access is BaseModel._check_access:
+        if not env.su:
             env._add_to_access_cache(fetched)
 
         # possibly raise exception for the records that could not be read
