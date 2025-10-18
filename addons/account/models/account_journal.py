@@ -282,6 +282,14 @@ class AccountJournal(models.Model):
         readonly=False,
     )
 
+    einvoice_notified_partner_ids = fields.Many2many(
+        comodel_name='res.partner',
+        string="Notified Partners",
+        help="Partners who have been notified about incoming electronic invoices.",
+        readonly=True,
+        copy=False,
+    )
+
     _code_company_uniq = models.Constraint(
         'unique (company_id, code)',
         'Journal codes must be unique per company.',

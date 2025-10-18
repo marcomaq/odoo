@@ -371,5 +371,44 @@
 </div>
             </field>
         </record>
+
+        <!-- Journal notifications -->
+        <record id="mail_template_invoice_subscriber" model="mail.template">
+            <field name="name">Journal Notification</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="subject">{{ object.company_id.name }} - New item in {{ object.journal_id.display_name or 'Invoices' }} journal</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="font-family:Verdana,Arial,sans-serif; font-size:14px; color:#454748;">
+<p>
+    New document from <strong t-out="object.company_id.name or ''">Company</strong>.
+</p>
+<p>
+    <strong>Journal:</strong> <t t-out="object.journal_id.display_name or ''"/> <br/>
+    <strong>Invoice:</strong> <t t-out="object.name or object.ref or object.id"/> <br/>
+    <t t-if="object.partner_id">
+    <strong>Partner:</strong> <t t-out="object.partner_id.display_name"/>
+    <br/>
+    </t>
+    <t t-if="object.amount_total">
+    <strong>Total:</strong>
+    <t t-out="format_amount(object.amount_total, object.currency_id or object.company_currency_id)"/>
+    <br/>
+    </t>
+    <t t-if="object.invoice_date">
+    <strong>Date:</strong> <t t-out="object.invoice_date"/>
+    <br/>
+    </t>
+    <t t-if="object.invoice_date_due">
+    <strong>Due:</strong> <t t-out="object.invoice_date_due"/>
+    <br/>
+    </t>
+</p>
+<p>PDF or original file is attached.</p>
+</div>
+            </field>
+        </record>
     </data>
 </odoo>
