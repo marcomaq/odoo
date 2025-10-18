@@ -121,6 +121,9 @@ export class Message extends Record {
     threadAsNeedaction = Record.one("Thread", {
         compute() {
             if (this.needaction) {
+                if (!this.thread) {
+                    return this.store?.inbox;
+                }
                 return this.thread;
             }
         },

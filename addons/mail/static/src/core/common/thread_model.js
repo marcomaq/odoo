@@ -410,6 +410,9 @@ export class Thread extends Record {
     }
 
     get needactionCounter() {
+        if (this.id === "inbox") {
+            return this.messages.filter(m => !m.thread).length;
+        }
         return this.message_needaction_counter;
     }
 
@@ -723,13 +726,22 @@ export class Thread extends Record {
     }
 
     async markAllMessagesAsRead() {
-        await this.store.env.services.orm.silent.call("mail.message", "mark_all_as_read", [
-            [
-                ["model", "=", this.model],
-                ["res_id", "=", this.id],
-            ],
-        ]);
-        this.message_needaction_counter = 0;
+        if (this.id === "inbox") {
+            await this.store.env.services.orm.silent.call("mail.message", "mark_all_as_read", [
+                [
+                    ["model", "=", null],
+                    ["res_id", "=", null],
+                ],
+            ]);
+        } else {
+            await this.store.env.services.orm.silent.call("mail.message", "mark_all_as_read", [
+                [
+                    ["model", "=", this.model],
+                    ["res_id", "=", this.id],
+                ],
+            ]);
+            this.message_needaction_counter = 0;
+        }
     }
 
     async markAsFetched() {

@@ -170,9 +170,15 @@ export class Store extends BaseStore {
             const searchTerm = cleanTerm(this.discuss.searchTerm);
             let threads = Object.values(this.Thread.records).filter(
                 (thread) =>
-                    (thread.displayToSelf ||
-                        (thread.needactionMessages.length > 0 && thread.model !== "mail.box")) &&
-                    cleanTerm(thread.displayName).includes(searchTerm)
+                    (
+                        (
+                            thread.displayToSelf ||
+                            (thread.needactionMessages.length > 0 && thread.model !== "mail.box")
+                        ) || (
+                            thread.needactionMessages.length > 0 &&
+                            thread.model === "mail.box" && thread.id === "inbox"
+                        )
+                    ) && cleanTerm(thread.displayName).includes(searchTerm)
             );
             const tab = this.discuss.activeTab;
             if (tab !== "main") {
