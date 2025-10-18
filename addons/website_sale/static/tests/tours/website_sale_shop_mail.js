@@ -64,3 +64,17 @@ registry.category("web_tour.tours").add('shop_mail', {
         trigger: '.o-mail-Message-body:contains("Your"):contains("order")',
     },
 ]});
+
+registry.category("web_tour.tours").add('shop_product_mail_action_redirect_to_product_page', {
+    steps: () => [
+    {
+        trigger: '.o-mail-Chatter-content',
+    },
+]});
+
+registry.category("web_tour.tours").add('shop_product_mail_action_redirect_to_shop_page', {
+    steps: () => [
+    {
+        trigger: '.fa-shopping-cart',
+    },
+]});

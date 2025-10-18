@@ -45,3 +45,14 @@ class TestWebsiteSaleMail(HttpCase):
             self.assertTrue(new_mail)
             self.assertIn('Your', new_mail.body_html)
             self.assertIn('order', new_mail.body_html)
+
+    def test_shop_product_mail_action_redirection(self):
+        product_template = self.env['product.template'].create({
+            'name': "test product template",
+            'sale_ok': True,
+            'website_published': True,
+        })
+        base_url = product_template.get_base_url()
+        url = f'{base_url}/mail/view?model=product.template&res_id={product_template.id}'
+        self.start_tour(url, 'shop_product_mail_action_redirect_to_shop_page', login=None)
+        self.start_tour(url, 'shop_product_mail_action_redirect_to_product_page', login='admin')
